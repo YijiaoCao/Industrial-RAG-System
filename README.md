@@ -51,7 +51,7 @@ answer = api/ main.py( query )									# FastAPI 接收到请求后，执行问�
 api/
 	main.py							# 接收前端提问，调度后端的问答流程
 data/								# 上传的文档
-	各种 PDF / TXT / DOCX 文档
+	PDF/TXT 文档（文字版）
 rag/
 	embedding.py
 		DashScopeEmbeddings 		# 类：提供“文本 -> 语义向量”的方法
