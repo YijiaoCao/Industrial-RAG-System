@@ -1,6 +1,6 @@
 % README.md
 
-# RAG 1.0 - 智能问答系统
+# Industrial RAG System v1.0.0 - 智能问答系统
 ## 概括
 ```
 基于 **Retrieval-Augmented Generation（检索增强生成）** 的知识库问答系统。
@@ -108,7 +108,7 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000
 浏览器里输入  
 http://47.95.245.113:8000
 
-## 在服务器上永久运行
+## 在服务器上永久运行案例
 
 用户登录  
 sudo -i
