@@ -1,0 +1,114 @@
+<!--    
+templates/index.html 提供了交互页面
+
+负责：
+    1. 提供用户输入设备故障问题的网页界面
+    2. 将用户问题发送给 FastAPI 后端接口 /diagnose
+    3. 接收后端返回的RAG诊断结果
+    4. 将答案显示在网页中
+
+流水线：
+    输入提问 
+    ->  JavaScript fetch() 
+    ->  POST /diagnose 
+    ->  FastAPI api/main.py 
+    ->  RAG Pipeline(
+            提问
+            ->  语义向量
+            ->  检索
+            ->  上下文
+            ->  大语言模型
+            -> 回答
+        )
+    ->  页面显示
+
+-->
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+    <!-- 网页头部信息 -->
+    <head>
+
+        <!-- 指定网页字符编码，支持中文 -->
+        <meta charset="UTF-8">
+        
+        <!-- 页面宽度跟随设备；初始缩放比例为100% -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- 网页标题 -->
+        <title>工业设备RAG系统 1.0</title>
+
+        <!-- CSS 网页样式 -->
+        <style>
+
+            body{                           /* 页面主体样式 */
+                max-width:800px;            /* 页面最大宽度 */
+                margin:auto;                /* 页面水平居中 */
+                padding:20px;               /* 页面内边距 */
+                font-family:Arial;          /* 页面字体 */
+            }
+
+            textarea{                       /* 用户输入框 */
+                width:100%;                 /* 输入框宽度 */
+                height:100px;               /* 输入框高度 */
+            }
+
+            button{                         /* 诊断按钮 */
+                margin-top:10px;            /* 按钮顶部间距 */
+            }
+
+            #result{                        /* 结果显示区域 */
+                margin-top:20px;            /* 顶部间距 */
+                white-space:pre-wrap;       /* 保留后端回答中的换行格式 */
+                border:1px solid #ccc;    /* 边框 */
+                padding:10px;               /* 内边距 */
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <!-- 页面标题 -->
+        <h2>工业设备智能诊断系统 1.0</h2>
+
+        <!-- 用户输入提问，id供JavaScript获取内容 -->
+        <textarea id="query" placeholder="请输入设备故障问题"></textarea>
+        
+        <!-- 换行 -->
+        <br>
+
+        <!-- 提交诊断 -->
+        <button onclick="ask()"> 诊断 </button>
+    
+        <!-- 显示诊断结果 -->
+        <div id="result"></div>
+
+        <!-- JavaScript 脚本 -->
+        <script>
+
+            async function ask(){                                               // 提问 -> 调用FastAPI -> RAG生成回答 -> 页面显示
+                
+                const query = document.getElementById("query").value;           // 获取用户输入的提问
+                
+                const res = await fetch(                                        // 向FastAPI后端接口发送HTTP请求
+                    "/diagnose",                                                // FastAPI后端接口地址
+                    
+                    {
+                        method:"POST",                                          // 使用HTTP的POST方式提交数据
+                        headers:{"Content-Type":"application/json"},            // HTTP请求头：告诉服务器发送的数据是JSON格式
+                        body:JSON.stringify({query:query})                      // HTTP请求主体：将提问封装成JavaScript对象，再转换为JSON字符串发送
+                    }
+                );
+                const data = await res.json();                                  // 将HTTP响应中的JSON数据解析为JavaScript对象
+                document.getElementById("result").innerText = data.answer;      // 将RAG生成的诊断结果显示到网页
+            }
+            
+        </script>
+
+    </body>
+
+</html>

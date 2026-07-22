@@ -1,0 +1,14 @@
+# requirements.txt
+
+chromadb
+dashscope
+fastapi
+jinja2
+langchain
+langchain-community
+langchain-chroma
+langchain-openai
+openai
+pypdf
+python-dotenv
+uvicorn
