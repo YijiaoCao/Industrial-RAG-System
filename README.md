@@ -3,14 +3,14 @@
 # Industrial RAG System v1.0.0 - 智能问答系统
 ## 概括
 ```
-基于 **Retrieval-Augmented Generation（检索增强生成）** 的知识库问答系统。
+基于 Retrieval-Augmented Generation（检索增强生成）的知识库问答系统。
 
 系统通过：
-- 文档解析（Document Loading）
-- 文本切分（Chunking）
-- 语义嵌入（Embedding）
-- 向量数据库检索（Vector Retrieval）
-- 大语言模型生成（LLM Generation）
+	文档解析（Document Loading）
+	文本切分（Chunking）
+	语义嵌入（Embedding）
+	向量数据库检索（Vector Retrieval）
+	大语言模型生成（LLM Generation）
 
 实现企业私有知识增强问答。
 ```
@@ -41,6 +41,7 @@ answer = api/ main.py( query )									# FastAPI 接收到请求后，执行问�
 ```
 ## 技术栈
 ```
+语言：Python
 前端：HTML、CSS、JavaScript
 后端：FastAPI、LangChain、ChromaDB
 模型：DashScope嵌入模型、千问Turbo大语言模型
